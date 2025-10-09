@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EXPO-DL - Universal Downloader API</title>
     <link rel="icon" href="https://i.ibb.co/0jZk5MMp/image.jpg" type="image/jpg">
+    
+    <!-- Sci-Fi Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Mono:wght@400;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -13,166 +18,497 @@
 
     <style>
         :root {
-            --bg-color: #0d0d0d;
-            --card-color: rgba(255, 255, 255, 0.05);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --text-color: #ffffff;
-            --accent-color: #0070f3;
-            --shadow-color: rgba(0, 0, 0, 0.5);
-            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+            --bg-color: #0a0e27;
+            --card-color: rgba(15, 23, 42, 0.7);
+            --border-color: rgba(56, 189, 248, 0.3);
+            --text-color: #e2e8f0;
+            --accent-color: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.5);
+            --shadow-color: rgba(0, 0, 0, 0.8);
+            --success-color: #22c55e;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --code-bg: rgba(15, 23, 42, 0.9);
+            --font-display: 'Orbitron', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+            --font-body: 'Rajdhani', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
-            font-family: var(--font-family);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            font-family: var(--font-body);
             min-height: 100vh;
-            background-image: radial-gradient(circle at top left, var(--accent-color) 0%, transparent 20%),
-                              radial-gradient(circle at bottom right, #ff0080 0%, transparent 20%);
-            background-size: 800px 800px;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(147, 51, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+            animation: backgroundShift 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Grid Pattern Overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            pointer-events: none;
         }
 
         .container {
             width: 100%;
-            max-width: 900px;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px var(--shadow-color);
-            background-color: var(--card-color);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(10px); /* Glassy effect */
-            -webkit-backdrop-filter: blur(10px); /* Safari support */
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
         }
 
-        /* Header and Profile */
+        /* Header Section */
         .header {
             text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
+            padding: 40px 20px;
+            position: relative;
         }
 
         .profile-logo {
-            width: 100px;
-            height: 100px;
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid var(--accent-color);
-            box-shadow: 0 0 15px var(--accent-color);
+            box-shadow: 0 0 30px var(--accent-glow), 0 0 60px var(--accent-glow);
+            animation: pulse 3s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 30px var(--accent-glow); }
+            50% { box-shadow: 0 0 50px var(--accent-glow), 0 0 80px var(--accent-glow); }
         }
 
         h1 {
-            font-size: 2.5em;
-            margin-bottom: 5px;
-            color: var(--text-color);
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-color), #a78bfa, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px var(--accent-glow);
+            animation: titleGlow 2s ease-in-out infinite;
         }
 
-        .message {
-            font-size: 1.2em;
-            color: rgba(255, 255, 255, 0.8);
-            margin-top: 0;
-            padding: 10px 20px;
-            background-color: rgba(255, 255, 255, 0.05);
+        @keyframes titleGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .status-message {
+            font-family: var(--font-display);
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: var(--success-color);
+            text-transform: uppercase;
+            padding: 15px 30px;
+            background: var(--code-bg);
+            border: 2px solid var(--success-color);
             border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+            margin-bottom: 10px;
         }
 
-        /* Endpoints Section */
-        h2 {
-            font-size: 1.8em;
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--success-color);
+            animation: blink 1.5s ease-in-out infinite;
+            box-shadow: 0 0 10px var(--success-color);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .ping-display {
+            font-family: var(--font-mono);
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            color: var(--warning-color);
+            margin-top: 10px;
+            letter-spacing: 0.05em;
+        }
+
+        .ping-value {
             color: var(--accent-color);
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 10px;
-            margin-top: 20px;
+            font-weight: 700;
         }
 
+        /* Main Content */
+        .content-section {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px var(--shadow-color);
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Accordion Endpoints */
         .endpoints-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 15px;
         }
 
-        .endpoint-card {
-            background-color: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 15px;
+        .endpoint-item {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
             border-radius: 8px;
-            font-size: 0.9em;
-            transition: all 0.2s;
-            cursor: default;
-            font-family: monospace;
-            color: #8be9fd; /* Code color */
+            overflow: hidden;
+            transition: all 0.3s ease;
         }
 
-        .endpoint-card:hover {
-            background-color: rgba(255, 255, 255, 0.1);
+        .endpoint-item:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         }
 
-        /* Footer and Credits */
+        .endpoint-header {
+            font-family: var(--font-mono);
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            color: var(--accent-color);
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        .endpoint-header:hover {
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .endpoint-header.active {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--success-color);
+        }
+
+        .expand-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .endpoint-header.active .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .endpoint-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            background: rgba(10, 14, 39, 0.5);
+        }
+
+        .endpoint-content.active {
+            max-height: 800px;
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-label {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-color);
+            display: block;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            word-break: break-all;
+        }
+
+        .input-box:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+
+        input.input-box::placeholder {
+            color: rgba(226, 232, 240, 0.4);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-color), #0ea5e9);
+            color: white;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(100, 116, 139, 0.3);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(100, 116, 139, 0.5);
+            border-color: var(--accent-color);
+        }
+
+        .response-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            min-height: 100px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--success-color);
+            white-space: pre-wrap;
+            word-break: break-word;
+            display: none;
+        }
+
+        .response-box.visible {
+            display: block;
+        }
+
+        .response-box.error {
+            color: var(--error-color);
+            border-color: var(--error-color);
+        }
+
+        .response-box.loading {
+            color: var(--warning-color);
+        }
+
+        /* Scrollbar Styling */
+        .response-box::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .response-box::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 4px;
+        }
+
+        .response-box::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+
+        /* Footer */
         .footer {
             text-align: center;
-            font-size: 0.85em;
+            padding: 30px 20px;
             border-top: 1px solid var(--border-color);
-            padding-top: 20px;
-            margin-top: 20px;
-            color: rgba(255, 255, 255, 0.6);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            line-height: 1.8;
+            color: rgba(226, 232, 240, 0.7);
         }
 
         .footer a {
             color: var(--accent-color);
             text-decoration: none;
-            transition: color 0.2s;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
 
         .footer a:hover {
-            color: #5d98ff;
-            text-decoration: underline;
+            color: var(--success-color);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 30px 15px;
+            }
+
+            .profile-logo {
+                width: 90px;
+                height: 90px;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .endpoints-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .status-message {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px 10px;
+            }
+
+            .content-section {
+                padding: 15px;
+            }
+
+            .endpoint-header {
+                padding: 12px 15px;
+                font-size: 0.85rem;
+            }
+
+            .endpoint-content.active {
+                padding: 15px;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border-color);
+            border-top-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-
         <div class="header">
-            <img src="https://i.ibb.co/0jZk5MMp/image.jpg" alt="Profile Logo" class="profile-logo">
+            <img src="https://i.ibb.co/0jZk5MMp/image.jpg" alt="EXPO-DL Logo" class="profile-logo">
             <h1>EXPO-DL</h1>
-            <p class="message">"Universal Downloader API is running"</p>
+            <div class="status-message">
+                <span class="status-indicator"></span>
+                EXPO-DL IS RUNNING
+            </div>
+            <div class="ping-display">
+                PING - <span class="ping-value" id="pingValue">measuring...</span>
+            </div>
         </div>
 
-        <div>
-            <h2>Available Endpoints</h2>
-            <div class="endpoints-grid">
-                <div class="endpoint-card">/api/bluesky</div>
-                <div class="endpoint-card">/api/capcut</div>
-                <div class="endpoint-card">/api/dailymotion</div>
-                <div class="endpoint-card">/api/douyin</div>
-                <div class="endpoint-card">/api/kuaishou</div>
-                <div class="endpoint-card">/api/linkedin</div>
-                <div class="endpoint-card">/api/meta</div>
-                <div class="endpoint-card">/api/pinterest</div>
-                <div class="endpoint-card">/api/reddit</div>
-                <div class="endpoint-card">/api/snapchat</div>
-                <div class="endpoint-card">/api/spotify</div>
-                <div class="endpoint-card">/api/soundcloud</div>
-                <div class="endpoint-card">/api/threads</div>
-                <div class="endpoint-card">/api/tiktok</div>
-                <div class="endpoint-card">/api/tumblr</div>
-                <div class="endpoint-card">/api/twitter</div>
-                <div class="endpoint-card">/api/youtube</div>
-            </div>
+        <div class="content-section">
+            <h2>⚡ Available Endpoints</h2>
+            <div class="endpoints-grid" id="endpointsContainer"></div>
         </div>
 
         <div class="footer">
@@ -186,8 +522,173 @@
                 <a href="https://github.com/PriyanshiKaurJi" target="_blank">PriyanshiKaurJi</a>
             </p>
         </div>
-
     </div>
+
+    <script>
+        // Get current domain
+        const API_BASE = window.location.origin;
+
+        // Endpoint configuration
+        const endpoints = [
+            { name: '/api/bluesky', param: 'url', placeholder: 'https://bsky.app/profile/user/post/...' },
+            { name: '/api/capcut', param: 'url', placeholder: 'https://www.capcut.com/...' },
+            { name: '/api/dailymotion', param: 'url', placeholder: 'https://www.dailymotion.com/video/...' },
+            { name: '/api/douyin', param: 'url', placeholder: 'https://www.douyin.com/...' },
+            { name: '/api/kuaishou', param: 'url', placeholder: 'https://www.kuaishou.com/...' },
+            { name: '/api/linkedin', param: 'url', placeholder: 'https://www.linkedin.com/posts/...' },
+            { name: '/api/meta', param: 'url', placeholder: 'https://www.facebook.com/... or instagram.com/...' },
+            { name: '/api/pinterest', param: 'url', placeholder: 'https://www.pinterest.com/pin/...' },
+            { name: '/api/reddit', param: 'url', placeholder: 'https://www.reddit.com/r/.../comments/...' },
+            { name: '/api/snapchat', param: 'url', placeholder: 'https://www.snapchat.com/...' },
+            { name: '/api/spotify', param: 'url', placeholder: 'https://open.spotify.com/track/...' },
+            { name: '/api/soundcloud', param: 'url', placeholder: 'https://soundcloud.com/...' },
+            { name: '/api/threads', param: 'url', placeholder: 'https://www.threads.net/...' },
+            { name: '/api/tiktok', param: 'url', placeholder: 'https://www.tiktok.com/@.../video/...' },
+            { name: '/api/tumblr', param: 'url', placeholder: 'https://www.tumblr.com/...' },
+            { name: '/api/twitter', param: 'url', placeholder: 'https://twitter.com/.../status/...' },
+            { name: '/api/youtube', param: 'url', placeholder: 'https://www.youtube.com/watch?v=...' }
+        ];
+
+        // Generate endpoint cards
+        function generateEndpoints() {
+            const container = document.getElementById('endpointsContainer');
+            
+            endpoints.forEach((endpoint, index) => {
+                const endpointCard = document.createElement('div');
+                endpointCard.className = 'endpoint-item';
+                endpointCard.innerHTML = `
+                    <div class="endpoint-header" onclick="toggleEndpoint(${index})">
+                        <span>${endpoint.name}</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="endpoint-content" id="content-${index}">
+                        <div class="input-group">
+                            <label class="input-label">API Endpoint URL</label>
+                            <div class="input-box">${API_BASE}${endpoint.name}?${endpoint.param}=</div>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Test URL</label>
+                            <input 
+                                type="text" 
+                                class="input-box" 
+                                id="input-${index}" 
+                                placeholder="${endpoint.placeholder}"
+                            >
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-primary" onclick="testEndpoint(${index})">
+                                Test API
+                            </button>
+                            <button class="btn btn-secondary" onclick="clearResponse(${index})">
+                                Clear
+                            </button>
+                        </div>
+                        <div class="response-box" id="response-${index}"></div>
+                    </div>
+                `;
+                container.appendChild(endpointCard);
+            });
+        }
+
+        // Toggle endpoint expansion
+        function toggleEndpoint(index) {
+            const content = document.getElementById(`content-${index}`);
+            const header = content.previousElementSibling;
+            
+            // Close all other endpoints
+            document.querySelectorAll('.endpoint-content').forEach((el, i) => {
+                if (i !== index) {
+                    el.classList.remove('active');
+                    el.previousElementSibling.classList.remove('active');
+                }
+            });
+            
+            // Toggle current endpoint
+            content.classList.toggle('active');
+            header.classList.toggle('active');
+        }
+
+        // Test endpoint
+        async function testEndpoint(index) {
+            const input = document.getElementById(`input-${index}`);
+            const response = document.getElementById(`response-${index}`);
+            const url = input.value.trim();
+            
+            if (!url) {
+                showResponse(index, 'Error: Please enter a URL', 'error');
+                return;
+            }
+            
+            const endpoint = endpoints[index];
+            const apiUrl = `${API_BASE}${endpoint.name}?${endpoint.param}=${encodeURIComponent(url)}`;
+            
+            showResponse(index, 'Loading... <span class="loading-spinner"></span>', 'loading');
+            
+            try {
+                const startTime = Date.now();
+                const res = await fetch(apiUrl);
+                const endTime = Date.now();
+                const data = await res.json();
+                
+                const responseText = `Status: ${res.status} ${res.statusText}\nResponse Time: ${endTime - startTime}ms\n\n${JSON.stringify(data, null, 2)}`;
+                showResponse(index, responseText, res.ok ? 'success' : 'error');
+            } catch (error) {
+                showResponse(index, `Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Show response
+        function showResponse(index, text, type) {
+            const response = document.getElementById(`response-${index}`);
+            response.innerHTML = text;
+            response.className = `response-box visible ${type}`;
+        }
+
+        // Clear response
+        function clearResponse(index) {
+            const response = document.getElementById(`response-${index}`);
+            const input = document.getElementById(`input-${index}`);
+            response.className = 'response-box';
+            input.value = '';
+        }
+
+        // Measure ping to server
+        async function measurePing() {
+            const pingElement = document.getElementById('pingValue');
+            
+            try {
+                const startTime = performance.now();
+                await fetch(`${API_BASE}/`, { method: 'HEAD' });
+                const endTime = performance.now();
+                const ping = Math.round(endTime - startTime);
+                
+                pingElement.textContent = `${ping}ms`;
+                pingElement.style.color = ping < 100 ? 'var(--success-color)' : 
+                                         ping < 300 ? 'var(--warning-color)' : 
+                                         'var(--error-color)';
+            } catch (error) {
+                pingElement.textContent = 'offline';
+                pingElement.style.color = 'var(--error-color)';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            generateEndpoints();
+            measurePing();
+            
+            // Refresh ping every 3 minutes (180000ms)
+            setInterval(measurePing, 180000);
+        });
+
+        // Allow Enter key to test
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && e.target.classList.contains('input-box')) {
+                const index = parseInt(e.target.id.split('-')[1]);
+                testEndpoint(index);
+            }
+        });
+    </script>
 
 </body>
 </html>
