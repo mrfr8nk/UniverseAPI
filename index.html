@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EXPO-DL - Universal Downloader API</title>
+    <title>Universe API - Social Media Downloader API</title>
     <link rel="icon" href="https://i.ibb.co/0jZk5MMp/image.jpg" type="image/jpg">
     
-    <!-- Sci-Fi Fonts -->
+    <!-- Modern Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -18,15 +18,24 @@
 
     <style>
         :root {
-            --bg-color: #0d0d0d;
-            --card-color: rgba(255, 255, 255, 0.05);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --text-color: #ffffff;
-            --accent-color: #0070f3;
-            --shadow-color: rgba(0, 0, 0, 0.5);
-            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-            --font-display: 'Orbitron', sans-serif;
-            --font-mono: 'Space Mono', monospace;
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --bg-color: #0f172a;
+            --bg-secondary: #1e293b;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --accent-purple: #8b5cf6;
+            --accent-blue: #3b82f6;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
         }
 
         * {
@@ -36,342 +45,368 @@
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: var(--font-family);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
             min-height: 100vh;
-            background-image: radial-gradient(circle at top left, var(--accent-color) 0%, transparent 20%),
-                              radial-gradient(circle at bottom right, #ff0080 0%, transparent 20%);
-            background-size: 800px 800px;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
+            overflow-x: hidden;
         }
 
-        .container {
+        /* Animated Background */
+        .background-animation {
+            position: fixed;
             width: 100%;
-            max-width: 900px;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px var(--shadow-color);
-            background-color: var(--card-color);
-            border: 1px solid var(--border-color);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.6s ease-out forwards;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: var(--bg-color);
+            overflow: hidden;
         }
 
-        @keyframes fadeInUp {
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: 7s;
+        }
+
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 14s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(50px, -50px) scale(1.1);
+            }
+            66% {
+                transform: translate(-50px, 50px) scale(0.9);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
-        /* Header and Profile */
-        .header {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-            opacity: 0;
-            animation: fadeIn 0.8s ease-out 0.2s forwards;
+        .logo-container {
+            margin-bottom: 1.5rem;
         }
 
-        @keyframes fadeIn {
-            to { opacity: 1; }
-        }
-
-        .profile-logo {
+        .logo {
             width: 100px;
             height: 100px;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid var(--accent-color);
-            box-shadow: 0 0 15px var(--accent-color);
+            border: 4px solid transparent;
+            background: var(--primary-gradient);
+            padding: 4px;
+            box-shadow: var(--shadow-xl), 0 0 30px rgba(102, 126, 234, 0.4);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-            will-change: transform;
         }
 
-        .profile-logo:hover {
-            transform: scale(1.1) rotate(5deg);
-            box-shadow: 0 0 25px var(--accent-color);
+        .logo:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-xl), 0 0 40px rgba(102, 126, 234, 0.6);
         }
 
-        h1 {
-            font-family: var(--font-display);
-            font-size: 2.5em;
-            margin-bottom: 5px;
-            color: var(--text-color);
-            letter-spacing: 0.05em;
-            background: linear-gradient(90deg, #fff, var(--accent-color), #fff);
-            background-size: 200% 100%;
+        .brand-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            animation: shimmer 3s ease-in-out infinite;
+            letter-spacing: -0.02em;
         }
 
-        @keyframes shimmer {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
+        .brand-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
         }
 
-        .message {
-            font-family: var(--font-display);
-            font-size: 1.2em;
-            color: rgba(255, 255, 255, 0.8);
-            margin-top: 0;
-            padding: 10px 20px;
-            background-color: rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            letter-spacing: 0.1em;
-            display: flex;
+        .status-badge {
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            will-change: transform;
-        }
-
-        .message:hover {
-            transform: translateY(-2px);
-            background-color: rgba(255, 255, 255, 0.08);
+            gap: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 50px;
+            color: var(--success-color);
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
         }
 
         .status-indicator {
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
+            background: var(--success-color);
             border-radius: 50%;
-            background: #00ff00;
-            animation: blink 1.5s ease-in-out infinite;
-            box-shadow: 0 0 10px #00ff00;
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 10px var(--success-color);
         }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.3; transform: scale(0.9); }
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.95);
+            }
         }
 
         .ping-display {
-            font-family: var(--font-mono);
-            font-size: 0.9em;
-            color: rgba(255, 255, 255, 0.6);
-            margin-top: 5px;
-            transition: color 0.3s ease;
+            margin-top: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
         }
 
         .ping-value {
-            color: var(--accent-color);
-            font-weight: bold;
-            transition: color 0.3s ease;
+            font-weight: 600;
+            color: var(--accent-blue);
         }
 
-        /* Endpoints Section */
-        h2 {
-            font-size: 1.8em;
-            color: var(--accent-color);
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 10px;
-            margin-top: 20px;
-            opacity: 0;
-            animation: slideInLeft 0.6s ease-out 0.4s forwards;
+        /* Section */
+        .section {
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out;
         }
 
-        @keyframes slideInLeft {
+        @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateX(-30px);
+                transform: translateY(30px);
             }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .endpoints-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-
-        .endpoint-item {
-            background-color: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 8px;
-            overflow: hidden;
-            /* GPU ACCELERATION */
-            will-change: transform, opacity;
-            transform: translateZ(0);
-            backface-visibility: hidden;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .endpoint-item.fade-in {
-            animation: fadeInItem 0.5s ease-out forwards;
-        }
-
-        @keyframes fadeInItem {
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
-        .endpoint-item:hover {
-            background-color: rgba(255, 255, 255, 0.08);
-            transform: translateY(-4px) translateZ(0);
-            box-shadow: 0 8px 20px rgba(0, 112, 243, 0.3);
-        }
-
-        .endpoint-header {
-            padding: 15px;
-            font-size: 0.9em;
-            font-family: var(--font-mono);
-            color: #8be9fd;
-            cursor: pointer;
+        .section-header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            user-select: none;
-            /* GPU ACCELERATION */
-            will-change: background-color;
-            transition: background-color 0.2s ease;
+            gap: 1rem;
+            margin-bottom: 2rem;
         }
 
-        .endpoint-header:hover {
-            background-color: rgba(255, 255, 255, 0.05);
+        .section-title {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
         }
 
-        .endpoint-header.active {
-            background-color: rgba(0, 112, 243, 0.1);
-            color: var(--accent-color);
+        .section-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--border-color), transparent);
         }
 
-        .expand-icon {
-            /* GPU ACCELERATION */
-            will-change: transform;
-            transform: translateZ(0);
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            font-size: 0.8em;
-        }
-
-        .endpoint-header.active .expand-icon {
-            transform: rotate(180deg) translateZ(0);
-        }
-
-        .endpoint-content {
-            /* GPU ACCELERATION - Key for smooth animation */
-            will-change: opacity, transform;
-            transform: translateZ(0);
-            backface-visibility: hidden;
-            
+        /* Endpoints Grid */
+        .endpoints-grid {
             display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            background-color: rgba(0, 0, 0, 0.2);
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
         }
 
-        .endpoint-content.active {
-            grid-template-rows: 1fr;
-        }
-
-        .endpoint-content-inner {
+        .endpoint-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
             overflow: hidden;
-            padding: 0 15px;
+            transition: all 0.3s ease;
             opacity: 0;
-            transform: translateY(-10px) translateZ(0);
-            transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+            animation: fadeInScale 0.5s ease-out forwards;
         }
 
-        .endpoint-content.active .endpoint-content-inner {
-            opacity: 1;
-            transform: translateY(0) translateZ(0);
-            padding: 15px;
-        }
-
-        .input-group {
-            margin-bottom: 12px;
-            opacity: 0;
-            transform: translateX(-10px);
-            animation: slideInContent 0.4s ease-out forwards;
-        }
-
-        .endpoint-content.active .input-group:nth-child(1) { animation-delay: 0.1s; }
-        .endpoint-content.active .input-group:nth-child(2) { animation-delay: 0.15s; }
-
-        @keyframes slideInContent {
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
             to {
                 opacity: 1;
-                transform: translateX(0);
+                transform: scale(1);
             }
         }
 
-        .input-label {
-            font-size: 0.85em;
-            color: rgba(255, 255, 255, 0.7);
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 500;
+        .endpoint-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl), 0 0 30px rgba(102, 126, 234, 0.2);
+            border-color: var(--accent-purple);
         }
 
-        .input-box {
+        .endpoint-header {
+            padding: 1.25rem;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s ease;
+        }
+
+        .endpoint-header:hover {
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        .endpoint-header.active {
+            background: rgba(139, 92, 246, 0.1);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .endpoint-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-purple);
+        }
+
+        .expand-icon {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        .endpoint-header.active .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .endpoint-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .endpoint-content.active {
+            max-height: 600px;
+        }
+
+        .endpoint-body {
+            padding: 1.25rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-display {
             width: 100%;
-            padding: 10px;
-            background: rgba(0, 0, 0, 0.3);
+            padding: 0.75rem;
+            background: var(--bg-color);
             border: 1px solid var(--border-color);
-            border-radius: 6px;
-            color: var(--text-color);
-            font-family: var(--font-mono);
-            font-size: 0.8em;
+            border-radius: 0.5rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
             word-break: break-all;
-            /* GPU ACCELERATION */
-            will-change: border-color, background-color;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
             transition: all 0.2s ease;
         }
 
-        .input-box:focus {
+        .input-field:focus {
             outline: none;
-            border-color: var(--accent-color);
-            background: rgba(0, 0, 0, 0.4);
-            box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.1);
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
         }
 
-        input.input-box::placeholder {
-            color: rgba(255, 255, 255, 0.3);
+        .input-field::placeholder {
+            color: var(--text-muted);
         }
 
         .button-group {
             display: flex;
-            gap: 8px;
-            margin-top: 10px;
-            opacity: 0;
-            animation: fadeIn 0.4s ease-out 0.2s forwards;
+            gap: 0.75rem;
+            margin-top: 1rem;
         }
 
         .btn {
             flex: 1;
-            padding: 10px 16px;
+            padding: 0.75rem 1.5rem;
             border: none;
-            border-radius: 6px;
-            font-size: 0.9em;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
             font-weight: 600;
             cursor: pointer;
-            /* GPU ACCELERATION */
-            will-change: transform;
-            transform: translateZ(0);
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.2s ease;
             position: relative;
             overflow: hidden;
         }
@@ -384,9 +419,9 @@
             width: 0;
             height: 0;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
             transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
+            transition: width 0.4s, height 0.4s;
         }
 
         .btn:active::before {
@@ -395,67 +430,61 @@
         }
 
         .btn-primary {
-            background: var(--accent-color);
+            background: var(--primary-gradient);
             color: white;
         }
 
         .btn-primary:hover {
-            background: #0051cc;
-            transform: translateY(-2px) translateZ(0);
-            box-shadow: 0 4px 12px rgba(0, 112, 243, 0.4);
-        }
-
-        .btn-primary:active {
-            transform: translateY(0) translateZ(0);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--text-color);
+            background: var(--bg-color);
+            color: var(--text-primary);
             border: 1px solid var(--border-color);
         }
 
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.15);
-            transform: translateY(-2px) translateZ(0);
-        }
-
-        .btn-secondary:active {
-            transform: translateY(0) translateZ(0);
+            background: var(--border-color);
+            transform: translateY(-2px);
         }
 
         .response-box {
-            margin-top: 12px;
-            padding: 12px;
-            background: rgba(0, 0, 0, 0.4);
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--bg-color);
             border: 1px solid var(--border-color);
-            border-radius: 6px;
-            min-height: 80px;
+            border-radius: 0.5rem;
+            min-height: 100px;
             max-height: 300px;
             overflow-y: auto;
-            font-family: var(--font-mono);
-            font-size: 0.75em;
-            color: #50fa7b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
             white-space: pre-wrap;
             word-break: break-word;
             opacity: 0;
-            transform: translateY(10px);
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            will-change: opacity, transform;
+            transition: opacity 0.3s ease;
         }
 
         .response-box.visible {
             opacity: 1;
-            transform: translateY(0);
+        }
+
+        .response-box.success {
+            border-color: var(--success-color);
+            color: var(--success-color);
         }
 
         .response-box.error {
-            color: #ff5555;
-            border-color: rgba(255, 85, 85, 0.3);
+            border-color: var(--error-color);
+            color: var(--error-color);
         }
 
         .response-box.loading {
-            color: #f1fa8c;
+            border-color: var(--warning-color);
+            color: var(--warning-color);
         }
 
         .response-box::-webkit-scrollbar {
@@ -463,69 +492,131 @@
         }
 
         .response-box::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.2);
+            background: var(--bg-secondary);
         }
 
         .response-box::-webkit-scrollbar-thumb {
-            background: var(--accent-color);
+            background: var(--accent-purple);
             border-radius: 3px;
         }
 
-        /* Footer and Credits */
-        .footer {
-            text-align: center;
-            font-size: 0.85em;
-            border-top: 1px solid var(--border-color);
-            padding-top: 20px;
-            margin-top: 20px;
-            color: rgba(255, 255, 255, 0.6);
-            opacity: 0;
-            animation: fadeIn 0.6s ease-out 0.6s forwards;
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--accent-purple);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
         }
 
-        .footer a {
-            color: var(--accent-color);
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 4rem;
+            padding: 3rem 0 2rem;
+            border-top: 1px solid var(--border-color);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-tagline {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .footer-divider {
+            width: 100%;
+            max-width: 400px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+        }
+
+        .footer-credits {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-credits a {
+            color: var(--accent-purple);
             text-decoration: none;
+            font-weight: 600;
             transition: all 0.2s ease;
             position: relative;
         }
 
-        .footer a::after {
+        .footer-credits a::after {
             content: '';
             position: absolute;
             width: 0;
             height: 2px;
             bottom: -2px;
             left: 50%;
-            background: var(--accent-color);
+            background: var(--accent-purple);
             transition: all 0.3s ease;
             transform: translateX(-50%);
         }
 
-        .footer a:hover::after {
+        .footer-credits a:hover::after {
             width: 100%;
         }
 
-        .footer a:hover {
-            color: #5d98ff;
+        .footer-credits a:hover {
+            color: var(--accent-blue);
+        }
+
+        .footer-copyright {
+            font-size: 0.75rem;
+            color: var(--text-muted);
         }
 
         /* Responsive Design */
         @media (max-width: 768px) {
-            body {
-                padding: 15px;
-            }
-
             .container {
-                padding: 25px;
+                padding: 1rem;
             }
 
-            h1 {
-                font-size: 2em;
+            .header {
+                padding: 2rem 0;
             }
 
-            .message {
-                font-size: 1em;
+            .logo {
+                width: 80px;
+                height: 80px;
             }
 
             .endpoints-grid {
@@ -535,84 +626,119 @@
             .button-group {
                 flex-direction: column;
             }
+
+            .btn {
+                width: 100%;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section-line {
+                display: none;
+            }
         }
 
         @media (max-width: 480px) {
-            .container {
-                padding: 20px;
+            .brand-title {
+                font-size: 1.75rem;
             }
 
-            h1 {
-                font-size: 1.8em;
+            .brand-subtitle {
+                font-size: 0.875rem;
             }
 
-            .profile-logo {
-                width: 80px;
-                height: 80px;
+            .status-badge {
+                padding: 0.4rem 1rem;
+                font-size: 0.75rem;
             }
         }
 
-        /* Loading Animation */
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .loading-spinner {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-top-color: var(--accent-color);
-            border-radius: 50%;
-            animation: spin 0.6s linear infinite;
-            margin-left: 5px;
-        }
-
-        /* Scroll reveal animation */
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .scroll-reveal.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        /* Stagger animation delays */
+        .endpoint-card:nth-child(1) { animation-delay: 0.05s; }
+        .endpoint-card:nth-child(2) { animation-delay: 0.1s; }
+        .endpoint-card:nth-child(3) { animation-delay: 0.15s; }
+        .endpoint-card:nth-child(4) { animation-delay: 0.2s; }
+        .endpoint-card:nth-child(5) { animation-delay: 0.25s; }
+        .endpoint-card:nth-child(6) { animation-delay: 0.3s; }
+        .endpoint-card:nth-child(7) { animation-delay: 0.35s; }
+        .endpoint-card:nth-child(8) { animation-delay: 0.4s; }
+        .endpoint-card:nth-child(9) { animation-delay: 0.45s; }
+        .endpoint-card:nth-child(10) { animation-delay: 0.5s; }
+        .endpoint-card:nth-child(11) { animation-delay: 0.55s; }
+        .endpoint-card:nth-child(12) { animation-delay: 0.6s; }
+        .endpoint-card:nth-child(13) { animation-delay: 0.65s; }
+        .endpoint-card:nth-child(14) { animation-delay: 0.7s; }
+        .endpoint-card:nth-child(15) { animation-delay: 0.75s; }
+        .endpoint-card:nth-child(16) { animation-delay: 0.8s; }
+        .endpoint-card:nth-child(17) { animation-delay: 0.85s; }
     </style>
 </head>
 <body>
 
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
     <div class="container">
 
-        <div class="header">
-            <img src="https://i.ibb.co/0jZk5MMp/image.jpg" alt="Profile Logo" class="profile-logo">
-            <h1>EXPO-DL</h1>
-            <p class="message">
-                <span class="status-indicator"></span>
-                EXPO-DL IS RUNNING
-            </p>
-            <div class="ping-display">
-                PING - <span class="ping-value" id="pingValue">measuring...</span>
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <img src="https://i.ibb.co/0jZk5MMp/image.jpg" alt="Universe API Logo" class="logo">
             </div>
-        </div>
+            <h1 class="brand-title">Universe API</h1>
+            <p class="brand-subtitle">by Mr Frank OFC</p>
+            <div class="status-badge">
+                <span class="status-indicator"></span>
+                <span>System Online</span>
+            </div>
+            <div class="ping-display">
+                Response Time: <span class="ping-value" id="pingValue">measuring...</span>
+            </div>
+        </header>
 
-        <div class="scroll-reveal">
-            <h2>Available Endpoints</h2>
+        <!-- Endpoints Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Available Endpoints</h2>
+                <div class="section-line"></div>
+            </div>
             <div class="endpoints-grid" id="endpointsContainer"></div>
-        </div>
+        </section>
 
-        <div class="footer">
-            <p>
-                API Author: 
-                <a href="https://www.milanb.com.np/" target="_blank">Milan Bhandari</a>
-                <br>
-                Credits: 
-                <a href="https://github.com/milancodess" target="_blank">milancodess</a> 
-                &middot; 
-                <a href="https://github.com/PriyanshiKaurJi" target="_blank">PriyanshiKaurJi</a>
-            </p>
-        </div>
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-title">Universe API</div>
+                    <div class="footer-tagline">Professional Social Media Downloader API</div>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-credits">
+                    <div>
+                        <strong>Created by:</strong> <a href="#" target="_blank">Mr Frank OFC</a>
+                    </div>
+                    <div>
+                        <strong>Original API Author:</strong> <a href="https://www.milanb.com.np/" target="_blank">Milan Bhandari</a>
+                    </div>
+                    <div>
+                        <strong>Contributors:</strong>
+                        <a href="https://github.com/milancodess" target="_blank">milancodess</a> •
+                        <a href="https://github.com/PriyanshiKaurJi" target="_blank">PriyanshiKaurJi</a>
+                    </div>
+                </div>
+                <div class="footer-copyright">
+                    © 2024 Universe API. All rights reserved.
+                </div>
+            </div>
+        </footer>
 
     </div>
 
@@ -620,7 +746,7 @@
         // Get current domain
         const API_BASE = window.location.origin;
 
-        // Endpoint configuration with /download path
+        // Endpoint configuration
         const endpoints = [
             { name: '/api/bluesky/download', param: 'url', placeholder: 'https://bsky.app/profile/user/post/...' },
             { name: '/api/capcut/download', param: 'url', placeholder: 'https://www.capcut.com/...' },
@@ -641,31 +767,30 @@
             { name: '/api/youtube/download', param: 'url', placeholder: 'https://www.youtube.com/watch?v=...' }
         ];
 
-        // Generate endpoint cards with staggered animation
+        // Generate endpoint cards
         function generateEndpoints() {
             const container = document.getElementById('endpointsContainer');
             
             endpoints.forEach((endpoint, index) => {
-                const endpointCard = document.createElement('div');
-                endpointCard.className = 'endpoint-item';
-                endpointCard.style.animationDelay = `${index * 0.05}s`;
+                const card = document.createElement('div');
+                card.className = 'endpoint-card';
                 
-                endpointCard.innerHTML = `
+                card.innerHTML = `
                     <div class="endpoint-header" onclick="toggleEndpoint(${index})">
-                        <span>${endpoint.name}</span>
+                        <span class="endpoint-name">${endpoint.name}</span>
                         <span class="expand-icon">▼</span>
                     </div>
                     <div class="endpoint-content" id="content-${index}">
-                        <div class="endpoint-content-inner">
+                        <div class="endpoint-body">
                             <div class="input-group">
                                 <label class="input-label">API Endpoint URL</label>
-                                <div class="input-box">${API_BASE}${endpoint.name}?${endpoint.param}=</div>
+                                <div class="input-display">${API_BASE}${endpoint.name}?${endpoint.param}=</div>
                             </div>
                             <div class="input-group">
                                 <label class="input-label">Test URL</label>
                                 <input 
                                     type="text" 
-                                    class="input-box" 
+                                    class="input-field" 
                                     id="input-${index}" 
                                     placeholder="${endpoint.placeholder}"
                                 >
@@ -682,16 +807,11 @@
                         </div>
                     </div>
                 `;
-                container.appendChild(endpointCard);
-                
-                // Trigger animation after a small delay
-                requestAnimationFrame(() => {
-                    endpointCard.classList.add('fade-in');
-                });
+                container.appendChild(card);
             });
         }
 
-        // Optimized toggle with requestAnimationFrame
+        // Toggle endpoint
         function toggleEndpoint(index) {
             const content = document.getElementById(`content-${index}`);
             const header = content.previousElementSibling;
@@ -704,11 +824,9 @@
                 }
             });
             
-            // Toggle current endpoint with RAF for smooth animation
-            requestAnimationFrame(() => {
-                content.classList.toggle('active');
-                header.classList.toggle('active');
-            });
+            // Toggle current endpoint
+            content.classList.toggle('active');
+            header.classList.toggle('active');
         }
 
         // Test endpoint
@@ -725,7 +843,7 @@
             const endpoint = endpoints[index];
             const apiUrl = `${API_BASE}${endpoint.name}?${endpoint.param}=${encodeURIComponent(url)}`;
             
-            showResponse(index, 'Loading... <span class="loading-spinner"></span>', 'loading');
+            showResponse(index, 'Loading... ', 'loading');
             
             try {
                 const startTime = Date.now();
@@ -740,15 +858,11 @@
             }
         }
 
-        // Show response with smooth animation
+        // Show response
         function showResponse(index, text, type) {
             const response = document.getElementById(`response-${index}`);
-            response.innerHTML = text;
-            response.className = `response-box ${type}`;
-            
-            requestAnimationFrame(() => {
-                response.classList.add('visible');
-            });
+            response.textContent = text;
+            response.className = `response-box ${type} visible`;
         }
 
         // Clear response
@@ -759,11 +873,12 @@
             
             setTimeout(() => {
                 response.className = 'response-box';
+                response.textContent = '';
                 input.value = '';
             }, 300);
         }
 
-        // Measure ping to server
+        // Measure ping
         async function measurePing() {
             const pingElement = document.getElementById('pingValue');
             
@@ -774,69 +889,29 @@
                 const ping = Math.round(endTime - startTime);
                 
                 pingElement.textContent = `${ping}ms`;
-                pingElement.style.color = ping < 100 ? '#50fa7b' : 
-                                         ping < 300 ? '#f1fa8c' : 
-                                         '#ff5555';
+                pingElement.style.color = ping < 100 ? 'var(--success-color)' : 
+                                          ping < 300 ? 'var(--warning-color)' : 
+                                          'var(--error-color)';
             } catch (error) {
                 pingElement.textContent = 'offline';
-                pingElement.style.color = '#ff5555';
+                pingElement.style.color = 'var(--error-color)';
             }
         }
-
-        // Intersection Observer for scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
 
         // Initialize
         document.addEventListener('DOMContentLoaded', () => {
             generateEndpoints();
             measurePing();
             
-            // Observe scroll reveal elements
-            document.querySelectorAll('.scroll-reveal').forEach(el => {
-                observer.observe(el);
-            });
-            
-            // Refresh ping every 3 minutes (180000ms)
+            // Refresh ping every 3 minutes
             setInterval(measurePing, 180000);
         });
 
         // Allow Enter key to test
         document.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter' && e.target.classList.contains('input-box')) {
+            if (e.key === 'Enter' && e.target.classList.contains('input-field')) {
                 const index = parseInt(e.target.id.split('-')[1]);
                 testEndpoint(index);
-            }
-        });
-
-        // Add ripple effect on button click
-        document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('btn')) {
-                const ripple = document.createElement('span');
-                const rect = e.target.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                const x = e.clientX - rect.left - size / 2;
-                const y = e.clientY - rect.top - size / 2;
-                
-                ripple.style.width = ripple.style.height = size + 'px';
-                ripple.style.left = x + 'px';
-                ripple.style.top = y + 'px';
-                ripple.classList.add('ripple');
-                
-                e.target.appendChild(ripple);
-                
-                setTimeout(() => ripple.remove(), 600);
             }
         });
     </script>
